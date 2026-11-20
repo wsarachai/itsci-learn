@@ -1805,3 +1805,14 @@
     gap: 6px !important;
   }
 }
+
+
+/* 🌟 Mobile: Align section header action buttons ("ดูเส้นทางทั้งหมด" / "ดูบทความทั้งหมด") to the right corner */
+@media (max-width: 679px) {
+  .homepage-section__header .homepage-section__link {
+    align-self: flex-end !important;
+    font-size: 13px !important;
+    min-height: 36px !important;
+    padding: 0 16px !important;
+  }
+}
