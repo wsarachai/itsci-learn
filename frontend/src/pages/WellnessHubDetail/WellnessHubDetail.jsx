@@ -844,23 +844,21 @@ export default function WellnessHubDetail() {
               </section>
             )}
 
-            {/* ATMOSPHERE / PHOTO GALLERY */}
-            <section className="hub-detail-card hub-detail-card--gallery">
-              <div className="hub-detail-card__header">
-                <div className="hub-detail-card__title-group">
-                  <span className="hub-detail-card__eyebrow">PHOTO GALLERY</span>
-                  <h2>
-                    รูปภาพบรรยากาศ {galleryImages.length > 0 ? `(${galleryImages.length} รูป)` : ""}
-                  </h2>
-                </div>
-                {galleryImages.length > 0 && (
+            {/* ATMOSPHERE / PHOTO GALLERY (ซ่อนอัตโนมัติหากไม่มีรูป) */}
+            {galleryImages.length > 0 && (
+              <section className="hub-detail-card hub-detail-card--gallery">
+                <div className="hub-detail-card__header">
+                  <div className="hub-detail-card__title-group">
+                    <span className="hub-detail-card__eyebrow">PHOTO GALLERY</span>
+                    <h2>
+                      รูปภาพบรรยากาศ ({galleryImages.length} รูป)
+                    </h2>
+                  </div>
                   <span className="hub-detail-card__hint">
                     คลิกที่รูปภาพเพื่อเปิดดูขนาดเต็ม
                   </span>
-                )}
-              </div>
+                </div>
 
-              {galleryImages.length > 0 ? (
                 <div className="hub-detail-gallery-grid">
                   {galleryImages.map((src, idx) => (
                     <button
@@ -882,15 +880,8 @@ export default function WellnessHubDetail() {
                     </button>
                   ))}
                 </div>
-              ) : (
-                <div className="hub-detail-gallery-empty">
-                  <div className="hub-detail-gallery-empty__icon">
-                    <ImageIcon size={26} />
-                  </div>
-                  <p>ยังไม่มีรูปภาพบรรยากาศเพิ่มเติมสำหรับสถานประกอบการนี้</p>
-                </div>
-              )}
-            </section>
+              </section>
+            )}
 
             {/* LOCATION & INTERACTIVE MAP */}
             {coordinatesAvailable && (

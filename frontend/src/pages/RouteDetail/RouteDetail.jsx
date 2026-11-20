@@ -312,7 +312,7 @@ export default function RouteDetail() {
   const [activeFilters, setActiveFilters] = useState({});
   const [isEditingDistricts, setIsEditingDistricts] = useState(false);
   const [visibleDistrictIds, setVisibleDistrictIds] = useState([]);
-  const [isControlCollapsed, setIsControlCollapsed] = useState(false);
+  const [isControlCollapsed, setIsControlCollapsed] = useState(true);
   const [isEmergencyMode, setIsEmergencyMode] = useState(false);
   const [emergencyServicesList, setEmergencyServicesList] = useState([]);
   const [showLegendModal, setShowLegendModal] = useState(false);

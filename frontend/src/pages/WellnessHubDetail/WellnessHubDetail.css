@@ -1539,3 +1539,28 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* 🌟 Mobile UX: Inline wrapping tags & Sticky Desktop Sidebar */
+@media (min-width: 1025px) {
+  .hub-detail-sidebar {
+    top: 88px !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .hub-detail-hero__tags {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+    margin-bottom: 12px !important;
+  }
+
+  .hub-detail-tag {
+    display: inline-flex !important;
+    width: auto !important;
+    min-height: 28px !important;
+    padding: 0 10px !important;
+    font-size: 11.5px !important;
+  }
+}

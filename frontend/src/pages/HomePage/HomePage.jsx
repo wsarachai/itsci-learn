@@ -572,154 +572,148 @@ export default function HomePage() {
           )}
 
           {!routesLoading && !routesError && routes.length > 0 && (
-            <div className="homepage-route-grid">
-              {routes.map((route) => {
-                const routeId = route.routeId || route.id;
-                const routeName =
-                  route.routeName || route.name || "เส้นทางสุขภาพ";
-                const routeDescription =
-                  route.routeDescription ||
-                  route.description ||
-                  "ค้นพบประสบการณ์การท่องเที่ยวเชิงสุขภาพในเชียงใหม่";
-                const pinCount =
-                  route.pinCount ||
-                  route.wellnessHubCount ||
-                  route.totalPins ||
-                  0;
-                const routeImage =
-                  route.img ||
-                  route.image ||
-                  route.routeImage ||
-                  route.imageUrl ||
-                  "";
+            <>
+              <div className="homepage-route-grid">
+                {routes.slice(0, 3).map((route) => {
+                  const routeId = route.routeId || route.id;
+                  const routeName =
+                    route.routeName || route.name || "เส้นทางสุขภาพ";
+                  const routeDescription =
+                    route.routeDescription ||
+                    route.description ||
+                    "ค้นพบประสบการณ์การท่องเที่ยวเชิงสุขภาพในเชียงใหม่";
+                  const pinCount =
+                    route.pinCount ||
+                    route.wellnessHubCount ||
+                    route.totalPins ||
+                    0;
+                  const routeImage =
+                    route.img ||
+                    route.image ||
+                    route.routeImage ||
+                    route.imageUrl ||
+                    "";
 
-                const primaryCategory =
-                  Array.isArray(route.categories) && route.categories.length > 0
-                    ? getRouteCategoryDisplay(route.categories[0])
-                    : getRouteCategoryDisplay(null);
+                  const primaryCategory =
+                    Array.isArray(route.categories) && route.categories.length > 0
+                      ? getRouteCategoryDisplay(route.categories[0])
+                      : getRouteCategoryDisplay(null);
 
-                return (
-                  <article key={routeId} className="homepage-route-card">
-                    <div className="homepage-route-card__visual">
-                      {routeImage ? (
-                        <img
-                          src={routeImage}
-                          alt=""
-                          className="homepage-route-card__image"
-                          onError={(event) => {
-                            event.currentTarget.style.display = "none";
-                            event.currentTarget.parentElement?.classList.add(
-                              "homepage-route-card__visual--fallback"
-                            );
-                          }}
-                        />
-                      ) : (
-                        <div
-                          className="homepage-route-card__mockup"
-                          style={{
-                            "--route-color": primaryCategory.color,
-                            "--route-background": primaryCategory.background,
-                          }}
-                          aria-hidden="true"
-                        >
-                          <span className="homepage-route-card__mockup-circle homepage-route-card__mockup-circle--one" />
-                          <span className="homepage-route-card__mockup-circle homepage-route-card__mockup-circle--two" />
-                          <div className="homepage-route-card__mockup-icon">
-                            <Navigation />
-                          </div>
-                          <div className="homepage-route-card__mockup-path">
-                            <span />
-                            <span />
-                            <span />
-                          </div>
-                        </div>
-                      )}
-                    </div>
-
-                    <div className="homepage-route-card__content">
-                      <div className="homepage-route-card__heading">
-                        <div
-                          className="homepage-route-card__heading-icon"
-                          style={{
-                            backgroundColor: primaryCategory.color,
-                          }}
-                        >
-                          <Navigation aria-hidden="true" />
-                        </div>
-
-                        <div>
-                          <p
-                            className="homepage-route-card__label"
-                            style={{
-                              color: primaryCategory.color,
+                  return (
+                    <article key={routeId} className="homepage-route-card">
+                      <div className="homepage-route-card__visual">
+                        {routeImage ? (
+                          <img
+                            src={routeImage}
+                            alt=""
+                            className="homepage-route-card__image"
+                            onError={(event) => {
+                              event.currentTarget.style.display = "none";
+                              event.currentTarget.parentElement?.classList.add(
+                                "homepage-route-card__visual--fallback"
+                              );
                             }}
+                          />
+                        ) : (
+                          <div
+                            className="homepage-route-card__mockup"
+                            style={{
+                              "--route-color": primaryCategory.color,
+                              "--route-background": primaryCategory.background,
+                            }}
+                            aria-hidden="true"
                           >
-                            WELLNESS ROUTE
-                          </p>
-                          <span className="homepage-route-card__type">
-                            เส้นทางท่องเที่ยวเชิงสุขภาพ
-                          </span>
-                        </div>
-                      </div>
-
-                      <h3>{routeName}</h3>
-
-                      <p className="homepage-route-card__description">
-                        {routeDescription}
-                      </p>
-
-                      {Array.isArray(route.categories) &&
-                        route.categories.length > 0 && (
-                          <div className="homepage-route-card__category-section">
-                            <p className="homepage-route-card__category-title">
-                              หมวดหมู่ที่ครอบคลุม
-                            </p>
-
-                            <div
-                              className="homepage-card__categories"
-                              aria-label="หมวดหมู่ของเส้นทาง"
-                            >
-                              {route.categories
-                                .filter((category) => {
-                                  const categoryId = String(
-                                    category?.categoryId || ""
-                                  )
-                                    .trim()
-                                    .toUpperCase();
-
-                                  return !categoryId.startsWith("EM");
-                                })
-                                .map((category, index) => {
-                                  const categoryDisplay =
-                                    getRouteCategoryDisplay(category);
-
-                                  return (
-                                    <span
-                                      key={`${category.categoryId || "category"
-                                        }-${index}`}
-                                      className="homepage-card__category-chip"
-                                      style={{
-                                        color: categoryDisplay.color,
-                                        backgroundColor:
-                                          categoryDisplay.background,
-                                      }}
-                                    >
-                                      <span
-                                        className="homepage-card__category-icon"
-                                        style={{
-                                          backgroundColor:
-                                            categoryDisplay.color,
-                                        }}
-                                      >
-                                        <span />
-                                      </span>
-                                      {categoryDisplay.name}
-                                    </span>
-                                  );
-                                })}
+                            <span className="homepage-route-card__mockup-circle homepage-route-card__mockup-circle--one" />
+                            <span className="homepage-route-card__mockup-circle homepage-route-card__mockup-circle--two" />
+                            <div className="homepage-route-card__mockup-icon">
+                              <Navigation />
+                            </div>
+                            <div className="homepage-route-card__mockup-path">
+                              <span />
+                              <span />
+                              <span />
                             </div>
                           </div>
                         )}
+                      </div>
+
+                      <div className="homepage-route-card__content">
+                        <div className="homepage-route-card__heading">
+                          <div
+                            className="homepage-route-card__heading-icon"
+                            style={{
+                              backgroundColor: primaryCategory.color,
+                            }}
+                          >
+                            <Navigation aria-hidden="true" />
+                          </div>
+
+                          <div>
+                            <p
+                              className="homepage-route-card__label"
+                              style={{
+                                color: primaryCategory.color,
+                              }}
+                            >
+                              {primaryCategory.name || "เส้นทางแนะนำ"}
+                            </p>
+                          </div>
+                        </div>
+
+                        <h3>{routeName}</h3>
+
+                        <p className="homepage-route-card__description">
+                          {routeDescription}
+                        </p>
+
+                        {Array.isArray(route.categories) &&
+                          route.categories.length > 0 && (
+                            <div className="homepage-route-card__category-section">
+                              <div
+                                className="homepage-card__categories"
+                                aria-label="หมวดหมู่ของเส้นทาง"
+                              >
+                                {route.categories
+                                  .filter((category) => {
+                                    const categoryId = String(
+                                      category?.categoryId || ""
+                                    )
+                                      .trim()
+                                      .toUpperCase();
+
+                                    return !categoryId.startsWith("EM");
+                                  })
+                                  .map((category, index) => {
+                                    const categoryDisplay =
+                                      getRouteCategoryDisplay(category);
+
+                                    return (
+                                      <span
+                                        key={`${category.categoryId || "category"
+                                          }-${index}`}
+                                        className="homepage-card__category-chip"
+                                        style={{
+                                          color: categoryDisplay.color,
+                                          backgroundColor:
+                                            categoryDisplay.background,
+                                        }}
+                                      >
+                                        <span
+                                          className="homepage-card__category-icon"
+                                          style={{
+                                            backgroundColor:
+                                              categoryDisplay.color,
+                                          }}
+                                        >
+                                          <span />
+                                        </span>
+                                        {categoryDisplay.name}
+                                      </span>
+                                    );
+                                  })}
+                              </div>
+                            </div>
+                          )}
 
                       {route.districtsPassed && (
                         <div className="homepage-route-card__location">
@@ -770,7 +764,20 @@ export default function HomePage() {
                 );
               })}
             </div>
-          )}
+
+            {routes.length > 3 && (
+              <div className="homepage-section__footer-cta">
+                <Link
+                  to="/wellness-routes"
+                  className="homepage-section__link homepage-section__link--pill"
+                >
+                  <span>ดูเส้นทางท่องเที่ยวทั้งหมด ({routes.length} เส้นทาง)</span>
+                  <ArrowRight aria-hidden="true" />
+                </Link>
+              </div>
+            )}
+          </>
+        )}
         </div>
       </section>
 
