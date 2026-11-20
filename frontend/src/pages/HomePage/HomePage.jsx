@@ -574,7 +574,7 @@ export default function HomePage() {
           {!routesLoading && !routesError && routes.length > 0 && (
             <>
               <div className="homepage-route-grid">
-                {routes.slice(0, 3).map((route) => {
+                {routes.slice(0, 4).map((route) => {
                   const routeId = route.routeId || route.id;
                   const routeName =
                     route.routeName || route.name || "เส้นทางสุขภาพ";
@@ -715,57 +715,57 @@ export default function HomePage() {
                             </div>
                           )}
 
-                      {route.districtsPassed && (
-                        <div className="homepage-route-card__location">
+                        {route.districtsPassed && (
+                          <div className="homepage-route-card__location">
+                            <div
+                              className="homepage-route-card__location-icon"
+                              style={{
+                                backgroundColor: primaryCategory.background,
+                                color: primaryCategory.color,
+                              }}
+                            >
+                              <MapPin aria-hidden="true" />
+                            </div>
+
+                            <div>
+                              <span className="homepage-route-card__location-label">
+                                พื้นที่ที่เดินทางผ่าน
+                              </span>
+                              <span className="homepage-route-card__location-value">
+                                {route.districtsPassed}
+                              </span>
+                            </div>
+                          </div>
+                        )}
+
+                        <div className="homepage-route-card__actions">
+                          <Link
+                            to={`/wellness-routes/${routeId}`}
+                            className="homepage-route-card__link"
+                          >
+                            <span>ดูรายละเอียดเส้นทาง</span>
+                            <ArrowRight />
+                          </Link>
+
                           <div
-                            className="homepage-route-card__location-icon"
+                            className="homepage-route-card__pin-count"
                             style={{
-                              backgroundColor: primaryCategory.background,
                               color: primaryCategory.color,
+                              backgroundColor: primaryCategory.background,
                             }}
                           >
-                            <MapPin aria-hidden="true" />
+                            <MapPin />
+                            <strong>{pinCount}</strong>
+                            <span>จุดแนะนำ</span>
                           </div>
-
-                          <div>
-                            <span className="homepage-route-card__location-label">
-                              พื้นที่ที่เดินทางผ่าน
-                            </span>
-                            <span className="homepage-route-card__location-value">
-                              {route.districtsPassed}
-                            </span>
-                          </div>
-                        </div>
-                      )}
-
-                      <div className="homepage-route-card__actions">
-                        <Link
-                          to={`/wellness-routes/${routeId}`}
-                          className="homepage-route-card__link"
-                        >
-                          <span>ดูรายละเอียดเส้นทาง</span>
-                          <ArrowRight />
-                        </Link>
-
-                        <div
-                          className="homepage-route-card__pin-count"
-                          style={{
-                            color: primaryCategory.color,
-                            backgroundColor: primaryCategory.background,
-                          }}
-                        >
-                          <MapPin />
-                          <strong>{pinCount}</strong>
-                          <span>จุดแนะนำ</span>
                         </div>
                       </div>
-                    </div>
-                  </article>
-                );
-              })}
-            </div>
+                    </article>
+                  );
+                })}
+              </div>
 
-            {routes.length > 3 && (
+            {routes.length > 4 && (
               <div className="homepage-section__footer-cta">
                 <Link
                   to="/wellness-routes"
