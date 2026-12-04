@@ -432,7 +432,7 @@ export default function SearchResults() {
                                 </div>
                               )}
                               <span className="route-pin-badge">
-                                <MapPin /> {route.pinCount || 0} จุดแนะนำ
+                                <MapPin /> {route.pinCount || 0} จุดแวะ
                               </span>
                             </div>
 

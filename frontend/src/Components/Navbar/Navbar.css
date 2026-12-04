@@ -378,8 +378,8 @@
    RESPONSIVE BREAKPOINTS (Scoped strictly for Tablet/Mobile - Desktop 100% Intact)
    ========================================================================== */
 
-/* จอแล็ปท็อปและคอมพิวเตอร์ขนาดกลาง (821px - 1100px) — คงเมนู Desktop แถวเดียวไว้สวยงาม */
-@media (min-width: 821px) and (max-width: 1100px) {
+/* จอแล็ปท็อปขนาดกลาง (1101px - 1240px) — ย่อเมนูให้ยังพอดีแถวเดียว */
+@media (min-width: 1101px) and (max-width: 1240px) {
   .navbar__container {
     padding: 0 16px;
     gap: 10px;
@@ -396,8 +396,8 @@
   }
 }
 
-/* จอแท็บเล็ตแนวตั้งและมือถือ (<= 820px) — เปลี่ยนเป็น Hamburger Drawer */
-@media (max-width: 820px) {
+/* จอ <= 1100px — เมนูเต็มแถวไม่พอ เปลี่ยนเป็น Hamburger Drawer */
+@media (max-width: 1100px) {
 
   /* 🌿 1. Topbar: ป้องกันโลโก้หน่วยงานล้นขอบจอขวาบนมือถือ */
   .navbar__topbar {
@@ -626,7 +626,7 @@
       }
 
 
-@media (max-width: 820px) {
+@media (max-width: 1100px) {
   .navbar__nav {
     max-height: calc(100dvh - 120px);
   }

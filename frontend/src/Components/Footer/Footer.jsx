@@ -57,23 +57,23 @@ function Footer() {
               </li>
               <li>
                 <Link to="/wellness-routes" className="footer__link">
-                  เส้นทางท่องเที่ยวสุขภาพทั้งหมด
+                  เส้นทางท่องเที่ยว
                 </Link>
               </li>
               <li>
                 <Link to="/articles" className="footer__link">
-                  คลังความรู้และบทความสุขภาพ
+                  บทความสุขภาพ
                 </Link>
               </li>
               <li>
                 <Link to="/search" className="footer__link">
-                  ค้นหาสถานบริการและจุดแวะ
+                  ค้นหาสถานประกอบการและจุดแวะ
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* คอลัมน์ที่ 3: สำหรับผู้ประกอบการสถานบริการ */}
+          {/* คอลัมน์ที่ 3: สำหรับผู้ประกอบการสถานประกอบการ */}
           <div className="footer__col">
             <h4 className="footer__heading">
               <span>สถานประกอบการ</span>
@@ -88,24 +88,24 @@ function Footer() {
                   className="footer__action-link"
                 >
                   <FontAwesomeIcon icon={faHospital} />
-                  <span>ยื่นคำขอขึ้นทะเบียนสถานบริการ</span>
+                  <span>สมัครสถานประกอบการ</span>
                 </Link>
               </li>
               <li>
                 <Link to="/track-status" className="footer__link">
-                  ติดตามสถานะคำขอขึ้นทะเบียน
+                  ติดตามสถานะการสมัคร
                 </Link>
               </li>
               <li>
                 <Link to="/provider/login" className="footer__link">
                   <FontAwesomeIcon icon={faHospital} className="footer__link-icon" />
-                  <span>เข้าสู่ระบบสถานบริการ (Provider)</span>
+                  <span>เข้าสู่ระบบสถานประกอบการ</span>
                 </Link>
               </li>
               <li>
                 <Link to="/login" className="footer__link">
                   <FontAwesomeIcon icon={faShieldHalved} className="footer__link-icon" />
-                  <span>เข้าสู่ระบบผู้ดูแลระบบ (Admin)</span>
+                  <span>เข้าสู่ระบบผู้ดูแลระบบ</span>
                 </Link>
               </li>
             </ul>
@@ -138,16 +138,13 @@ function Footer() {
               </div>
             </div>
 
-            <p className="footer__support-note">
-              ศูนย์บริการข้อมูลสุขภาพและการแพทย์ จ.เชียงใหม่ ให้บริการคำปรึกษาและข้อมูลเส้นทางสุขภาพตลอด 24 ชั่วโมง
-            </p>
           </div>
         </div>
 
         {/* 🌟 2. แถบลิขสิทธิ์ด้านล่างสุด */}
         <div className="footer__bottom">
           <p className="footer__copyright">
-            © {currentYear} <strong>Chiang Mai Wellness Route</strong> — ระบบสารสนเทศภูมิศาสตร์เส้นทางท่องเที่ยวเชิงสุขภาพและการแพทย์ จังหวัดเชียงใหม่. สงวนลิขสิทธิ์
+            © {currentYear} <strong>Chiang Mai Wellness Route</strong> — ระบบสารสนเทศเส้นทางสุขภาพเชียงใหม่ สงวนลิขสิทธิ์
           </p>
         </div>
       </div>

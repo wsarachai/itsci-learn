@@ -471,7 +471,7 @@ export default function RouteList() {
                         <div className="route-list-card__path">
                           <MapPin />
                           <div>
-                            <span>พื้นที่ที่เดินทางผ่าน</span>
+                            <span>อำเภอที่ผ่าน</span>
                             <strong>
                               {routeItem.districtsPassed ||
                                 "ยังไม่ได้กำหนดพื้นที่"}
@@ -491,7 +491,7 @@ export default function RouteList() {
 
                           <div className="route-list-card__count">
                             <MapPin />
-                            {routeItem.pinCount || 0} จุดแนะนำ
+                            {routeItem.pinCount || 0} จุดแวะ
                           </div>
                         </div>
                       </div>

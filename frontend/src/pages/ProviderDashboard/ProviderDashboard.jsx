@@ -27,7 +27,6 @@ import {
   Navigation,
   Phone,
   RefreshCw,
-  RotateCcw,
   Save,
   ShieldCheck,
   Sparkles,
@@ -550,7 +549,7 @@ export default function ProviderDashboard() {
             delete parsed.password;
             localStorage.setItem("wellnessProvider", JSON.stringify(parsed));
           }
-        } catch (_) {}
+        } catch (_) { }
       }
 
       clearWellnessHubCache();
@@ -1368,12 +1367,12 @@ export default function ProviderDashboard() {
         category:
           formData.categoryId || hub?.category?.categoryId
             ? {
-                categoryId: String(
-                  formData.categoryId || hub?.category?.categoryId,
-                )
-                  .trim()
-                  .toUpperCase(),
-              }
+              categoryId: String(
+                formData.categoryId || hub?.category?.categoryId,
+              )
+                .trim()
+                .toUpperCase(),
+            }
             : null,
 
         districtId: formData.districtId || hub?.district?.districtId || null,
@@ -1381,11 +1380,11 @@ export default function ProviderDashboard() {
         district:
           formData.districtId || hub?.district?.districtId
             ? {
-                districtId: parseInt(
-                  formData.districtId || hub?.district?.districtId,
-                  10,
-                ),
-              }
+              districtId: parseInt(
+                formData.districtId || hub?.district?.districtId,
+                10,
+              ),
+            }
             : null,
 
         address: formData.address.trim(),
@@ -1888,57 +1887,57 @@ export default function ProviderDashboard() {
               <div className="provider-dashboard-edit">
                 {Object.keys(formErrors).filter((k) => formErrors[k]).length >
                   0 && (
-                  <div
-                    style={{
-                      display: "flex",
-                      alignItems: "flex-start",
-                      gap: "12px",
-                      padding: "16px 20px",
-                      background: "#fef2f2",
-                      border: "1.5px solid #f87171",
-                      borderRadius: "12px",
-                      marginBottom: "24px",
-                      color: "#991b1b",
-                    }}
-                    role="alert"
-                  >
-                    <AlertCircle
+                    <div
                       style={{
-                        width: "22px",
-                        height: "22px",
-                        flexShrink: 0,
-                        marginTop: "2px",
-                        color: "#dc2626",
+                        display: "flex",
+                        alignItems: "flex-start",
+                        gap: "12px",
+                        padding: "16px 20px",
+                        background: "#fef2f2",
+                        border: "1.5px solid #f87171",
+                        borderRadius: "12px",
+                        marginBottom: "24px",
+                        color: "#991b1b",
                       }}
-                    />
-                    <div>
-                      <strong
+                      role="alert"
+                    >
+                      <AlertCircle
                         style={{
-                          fontSize: "15px",
-                          fontWeight: "700",
-                          display: "block",
-                          marginBottom: "4px",
+                          width: "22px",
+                          height: "22px",
+                          flexShrink: 0,
+                          marginTop: "2px",
+                          color: "#dc2626",
                         }}
-                      >
-                        พบข้อผิดพลาด กรุณาตรวจสอบและแก้ไขข้อมูล:
-                      </strong>
-                      <ul
-                        style={{
-                          margin: 0,
-                          paddingLeft: "18px",
-                          fontSize: "13.5px",
-                          lineHeight: "1.6",
-                        }}
-                      >
-                        {Object.entries(formErrors)
-                          .filter(([_, msg]) => Boolean(msg))
-                          .map(([key, msg]) => (
-                            <li key={key}>{msg}</li>
-                          ))}
-                      </ul>
+                      />
+                      <div>
+                        <strong
+                          style={{
+                            fontSize: "15px",
+                            fontWeight: "700",
+                            display: "block",
+                            marginBottom: "4px",
+                          }}
+                        >
+                          พบข้อผิดพลาด กรุณาตรวจสอบและแก้ไขข้อมูล:
+                        </strong>
+                        <ul
+                          style={{
+                            margin: 0,
+                            paddingLeft: "18px",
+                            fontSize: "13.5px",
+                            lineHeight: "1.6",
+                          }}
+                        >
+                          {Object.entries(formErrors)
+                            .filter(([_, msg]) => Boolean(msg))
+                            .map(([key, msg]) => (
+                              <li key={key}>{msg}</li>
+                            ))}
+                        </ul>
+                      </div>
                     </div>
-                  </div>
-                )}
+                  )}
 
                 {/* Section 1: General Info */}
                 <section className="provider-dashboard-form-section">
@@ -2641,7 +2640,7 @@ export default function ProviderDashboard() {
                   <div className="provider-dashboard-gallery-editor">
                     <div className="provider-dashboard-gallery-preview">
                       {Array.isArray(formData.wellnessHubGallery) &&
-                      formData.wellnessHubGallery.length > 0 ? (
+                        formData.wellnessHubGallery.length > 0 ? (
                         <div className="provider-dashboard-gallery-grid">
                           {formData.wellnessHubGallery.map((src, idx) => (
                             <div
@@ -2807,7 +2806,7 @@ export default function ProviderDashboard() {
                       <span>ประเภทใบรับรอง / มาตรฐาน</span>
                       <div className="provider-dashboard-cert-view-list">
                         {normalizeCertificateList(hub.certificateType).length >
-                        0 ? (
+                          0 ? (
                           normalizeCertificateList(hub.certificateType).map(
                             (cert, index) => (
                               <div
@@ -3010,7 +3009,7 @@ export default function ProviderDashboard() {
                   </div>
 
                   {Array.isArray(formData.wellnessHubGallery) &&
-                  formData.wellnessHubGallery.length > 0 ? (
+                    formData.wellnessHubGallery.length > 0 ? (
                     <div className="provider-dashboard-gallery-grid">
                       {formData.wellnessHubGallery.map((src, idx) => (
                         <div

@@ -836,7 +836,6 @@
 .homepage-route-card {
   display: grid;
   grid-template-columns: minmax(380px, 42%) minmax(0, 58%);
-  min-height: 440px;
   width: 100%;
   margin: 0 auto;
   overflow: hidden;
@@ -856,7 +855,7 @@
 /* แถบด้านซ้าย: รูปภาพและจุดหมาย */
 .homepage-route-card__visual {
   position: relative;
-  min-height: 440px;
+  min-height: 300px; /* รูปไม่เตี้ยเกินไปเมื่อเนื้อหาสั้น การ์ดสูงตามเนื้อหา */
   overflow: hidden;
   background:
     radial-gradient(circle at 30% 30%, rgba(251, 191, 36, 0.35), transparent 45%),
@@ -1412,7 +1411,7 @@
 .homepage-route-skeleton {
   display: grid;
   grid-template-columns: minmax(380px, 42%) minmax(0, 58%);
-  min-height: 440px;
+  min-height: 300px;
   width: 100%;
   margin: 0 auto;
   overflow: hidden;
@@ -1660,7 +1659,10 @@
 
 /* จอมือถือขนาดกะทัดรัด (<= 576px) */
 @media (max-width: 576px) {
-  .homepage-hero-v2__shell {
+  /* ขอบซ้าย-ขวาของ hero, เส้นทาง, บทความ ต้องตรงกันเสมอ — ใช้ระยะเดียวกัน */
+  .homepage-hero-v2__shell,
+  .homepage-container,
+  .homepage-container--wide {
     width: calc(100% - 24px) !important;
   }
 

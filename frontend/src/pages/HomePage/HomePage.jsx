@@ -8,7 +8,6 @@ import {
   Newspaper,
   RefreshCw,
   Search,
-  Sparkles,
 } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import heroImage from "../../assets/logo/hero.png";
@@ -31,10 +30,10 @@ const HERO_SLIDES = [
       </>
     ),
     description:
-      "ค้นหาเส้นทางท่องเที่ยวเชิงสุขภาพที่รวมจุดแวะ กิจกรรม และประสบการณ์น่าสนใจไว้ให้คุณวางแผนการเดินทางได้ง่ายในที่เดียว",
+      "รวมเส้นทางเที่ยวเชิงสุขภาพ พร้อมจุดแวะและกิจกรรม วางแผนเที่ยวได้ในที่เดียว",
     image: heroImage || "/uploads/logo/hero.png",
     link: "#recommended-routes",
-    buttonText: "สำรวจเส้นทางแนะนำ",
+    buttonText: "ดูเส้นทางแนะนำ",
   },
 ];
 
@@ -411,10 +410,7 @@ export default function HomePage() {
               </span>
 
               <div>
-                <span className="homepage-search-v2__eyebrow">
-                  DISCOVER WELLNESS
-                </span>
-                <h2>ค้นหาสิ่งที่คุณสนใจ</h2>
+                <h2>ค้นหา</h2>
               </div>
             </div>
 
@@ -514,8 +510,7 @@ export default function HomePage() {
               <h2 className="homepage-section__title">เส้นทางแนะนำ</h2>
 
               <p className="homepage-section__description">
-                เลือกเส้นทางท่องเที่ยวเชิงสุขภาพที่เหมาะกับรูปแบบ
-                และความสนใจของคุณ
+                เลือกเส้นทางที่ตรงกับความสนใจของคุณ
               </p>
             </div>
 
@@ -594,10 +589,18 @@ export default function HomePage() {
                     route.imageUrl ||
                     "";
 
+                  // ข้าม EM* (บริการฉุกเฉิน) — ไม่ใช่หมวดของเส้นทาง เหมือนที่ชิปด้านล่างกรองไว้
+                  const firstRouteCategory = Array.isArray(route.categories)
+                    ? route.categories.find(
+                        (category) =>
+                          !String(category?.categoryId || "")
+                            .trim()
+                            .toUpperCase()
+                            .startsWith("EM")
+                      )
+                    : null;
                   const primaryCategory =
-                    Array.isArray(route.categories) && route.categories.length > 0
-                      ? getRouteCategoryDisplay(route.categories[0])
-                      : getRouteCategoryDisplay(null);
+                    getRouteCategoryDisplay(firstRouteCategory);
 
                   return (
                     <article key={routeId} className="homepage-route-card">
@@ -729,7 +732,7 @@ export default function HomePage() {
 
                             <div>
                               <span className="homepage-route-card__location-label">
-                                พื้นที่ที่เดินทางผ่าน
+                                อำเภอที่ผ่าน
                               </span>
                               <span className="homepage-route-card__location-value">
                                 {route.districtsPassed}
@@ -756,7 +759,7 @@ export default function HomePage() {
                           >
                             <MapPin />
                             <strong>{pinCount}</strong>
-                            <span>จุดแนะนำ</span>
+                            <span>จุดแวะ</span>
                           </div>
                         </div>
                       </div>
@@ -765,19 +768,19 @@ export default function HomePage() {
                 })}
               </div>
 
-            {routes.length > 4 && (
-              <div className="homepage-section__footer-cta">
-                <Link
-                  to="/wellness-routes"
-                  className="homepage-section__link homepage-section__link--pill"
-                >
-                  <span>ดูเส้นทางท่องเที่ยวทั้งหมด ({routes.length} เส้นทาง)</span>
-                  <ArrowRight aria-hidden="true" />
-                </Link>
-              </div>
-            )}
-          </>
-        )}
+              {routes.length > 4 && (
+                <div className="homepage-section__footer-cta">
+                  <Link
+                    to="/wellness-routes"
+                    className="homepage-section__link homepage-section__link--pill"
+                  >
+                    <span>ดูเส้นทางท่องเที่ยวทั้งหมด ({routes.length} เส้นทาง)</span>
+                    <ArrowRight aria-hidden="true" />
+                  </Link>
+                </div>
+              )}
+            </>
+          )}
         </div>
       </section>
 

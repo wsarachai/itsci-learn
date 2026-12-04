@@ -54,7 +54,7 @@ function Navbar() {
     },
     {
       path: "/request-wellness-hub-account",
-      label: "ยื่นคำขอ",
+      label: "สมัครสถานประกอบการ",
     },
     {
       path: "/track-status",
@@ -192,7 +192,7 @@ function Navbar() {
                 icon={faRightToBracket}
                 className="navbar__cta-icon"
               />
-              <span>เข้าสู่ระบบสถานบริการ</span>
+              <span>เข้าสู่ระบบสถานประกอบการ</span>
             </Link>
           </div>
 

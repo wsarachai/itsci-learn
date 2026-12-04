@@ -370,8 +370,24 @@
 
 @media (max-width: 1100px) {
   .footer__main {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 32px;
+  }
+
+  /* โลโก้มีเนื้อหาน้อย ให้กินเต็มแถวบนสุด จะได้ไม่เหลือช่องว่างข้าง ๆ */
+  .footer__brand-col {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 820px) {
+  .footer__main {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* คอลัมน์สายด่วนเป็นตัวสุดท้าย ให้เต็มแถวแทนที่จะค้างอยู่ครึ่งเดียว */
+  .footer__main > .footer__col:last-child {
+    grid-column: 1 / -1;
   }
 }
 
