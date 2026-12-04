@@ -6,7 +6,6 @@ import com.example.wellness.model.District;
 import com.example.wellness.model.MainRoute;
 import com.example.wellness.model.MainRouteDetail;
 import com.example.wellness.repository.*;
-import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

@@ -9,8 +9,6 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faPenToSquare,
   faTrashCan,
-  faSpinner,
-  faCircleExclamation,
 } from "@fortawesome/free-solid-svg-icons";
 
 // 🌟 1. ประกาศตัวแปร In-Memory Cache ไว้นอก Component

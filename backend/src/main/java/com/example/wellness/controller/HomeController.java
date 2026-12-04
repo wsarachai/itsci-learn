@@ -1,8 +1,6 @@
 package com.example.wellness.controller;
 
 import com.example.wellness.dto.OfficialArticleSummaryDTO;
-import com.example.wellness.model.MainRoute;
-import com.example.wellness.model.OfficialArticle;
 import com.example.wellness.service.HomeService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

@@ -11,7 +11,6 @@ import {
   faRotate,
   faCircleExclamation,
   faPenToSquare,
-  faTrashCan,
   faBan,
   faCircleCheck,
 } from "@fortawesome/free-solid-svg-icons";

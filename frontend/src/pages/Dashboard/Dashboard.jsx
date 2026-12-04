@@ -1,16 +1,14 @@
 import React, { useEffect, useMemo, useState } from "react";
 import axios from "axios";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
-  faCircleUser,
   faClipboardCheck,
   faBuilding,
   faMapLocationDot,
   faFileCircleCheck,
   faClock,
-  faSpinner,
   faTriangleExclamation,
   faRotate,
   faLocationDot,

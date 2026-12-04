@@ -17,10 +17,7 @@ import {
 } from "lucide-react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import LoadingState from "../../Components/LoadingState/LoadingState";
-import {
-  getCategoryMarkerIcon,
-  getCategoryMarkerImage,
-} from "../../utils/categoryMarkerIcons";
+import { getCategoryMarkerIcon } from "../../utils/categoryMarkerIcons";
 import RouteHeroHeader from "./components/RouteHeroHeader";
 import RouteMapToolbar from "./components/RouteMapToolbar";
 import RouteHubCard from "./components/RouteHubCard";

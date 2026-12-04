@@ -10,7 +10,6 @@ import {
   Images,
   X,
   Tag,
-  Building2,
 } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
 import LoadingState from "../../Components/LoadingState/LoadingState";

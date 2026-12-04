@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import axios from "axios";
 import {
   AlertTriangle,
-  ArrowRight,
   Building2,
   Calendar,
   Check,

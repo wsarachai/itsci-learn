@@ -1,12 +1,10 @@
 package com.example.wellness.service;
 
-import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import javax.sql.DataSource;
 import java.io.File;
-import java.io.FileWriter;
 import java.io.PrintWriter;
 import java.sql.*;
 import java.time.LocalDateTime;

@@ -13,7 +13,6 @@ import {
   faMapMarkerAlt,
   faSpinner,
   faEnvelope,
-  faCircleExclamation,
   faChevronDown,
   faChevronUp,
   faCircleInfo,
