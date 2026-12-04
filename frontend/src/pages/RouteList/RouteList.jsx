@@ -412,7 +412,7 @@ export default function RouteList() {
                           </div>
 
                           <div>
-                            <p>WELLNESS ROUTE</p>
+                            <p>เส้นทางแนะนำ</p>
                             <span>เส้นทางท่องเที่ยวเชิงสุขภาพ</span>
                           </div>
                         </div>

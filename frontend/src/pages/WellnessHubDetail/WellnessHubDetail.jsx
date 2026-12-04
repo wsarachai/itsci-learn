@@ -156,11 +156,12 @@ function getHubCoordinates(hub) {
 
 function getCategoryInfo(hub) {
   const code = normalizeCategoryCode(hub);
-  const matched = CATEGORY_MAP[code] || CATEGORY_MAP.C01;
+  const known = CATEGORY_MAP[code];
+  const matched = known || CATEGORY_MAP.C01;
 
   return {
     ...matched,
-    name: hub?.categoryName || matched.name,
+    name: known ? known.name : hub?.categoryName || matched.name,
   };
 }
 
@@ -676,7 +677,7 @@ export default function WellnessHubDetail() {
               {hasValue(hub.categoryName) && (
                 <span className="hub-detail-tag hub-detail-tag--category">
                   <i className={`fa-solid ${catInfo.icon}`} />
-                  {hub.categoryName}
+                  {catInfo.name}
                 </span>
               )}
 
@@ -888,7 +889,7 @@ export default function WellnessHubDetail() {
               <section className="hub-detail-card hub-detail-card--map">
                 <div className="hub-detail-card__header">
                   <div className="hub-detail-card__title-group">
-                    <span className="hub-detail-card__eyebrow">LOCATION & MAP</span>
+                    <span className="hub-detail-card__eyebrow">แผนที่</span>
                     <h2>ตำแหน่งที่ตั้งและการเดินทาง</h2>
                   </div>
 

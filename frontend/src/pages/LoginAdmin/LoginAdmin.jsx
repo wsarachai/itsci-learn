@@ -94,7 +94,7 @@ function LoginAdmin() {
     <div className="login-page-container">
       <div className="login-container">
         <div className="login-card">
-          <div className="admin-logo-text">ADMIN LOGIN</div>
+          <div className="admin-logo-text">เข้าสู่ระบบผู้ดูแลระบบ</div>
           <p className="subtitle">Chiang Mai Wellness</p>
 
           {/* ส่วนแสดงข้อความแจ้งเตือน Error */}

@@ -31,6 +31,7 @@ import {
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import "./RequestWellnessHubAccount.css";
+import { getCategoryNameTh } from "../../utils/categoryNames";
 
 const API_BASE_URL = "/api";
 const MAX_COVER_SIZE = 20 * 1024 * 1024;
@@ -1002,7 +1003,7 @@ export default function RequestWellnessHubAccount() {
         <div className="request-account-container">
           <div className="request-account-hero__layout">
             <div>
-              <p className="request-account-eyebrow">WELLNESS HUB OWNERSHIP</p>
+              <p className="request-account-eyebrow">สำหรับสถานประกอบการ</p>
               <h1>ลงทะเบียนสถานประกอบการใหม่</h1>
               <p className="request-account-hero__description">
                 กรอกข้อมูลสถานประกอบการ แนบหลักฐานยืนยันสิทธิ์
@@ -1038,7 +1039,7 @@ export default function RequestWellnessHubAccount() {
             <div className="request-account-progress__header">
               <ShieldCheck />
               <div>
-                <span>REQUEST FORM</span>
+                <span>แบบฟอร์มคำขอ</span>
                 <h2>ขั้นตอนการลงทะเบียน</h2>
               </div>
             </div>
@@ -1104,7 +1105,7 @@ export default function RequestWellnessHubAccount() {
           <div className="request-account-form-main">
             <section className="request-account-form-intro">
               <div>
-                <p>BEFORE YOU SUBMIT</p>
+                <p>ก่อนส่งคำขอ</p>
                 <h2>ตรวจสอบข้อมูลให้ครบก่อนส่งคำขอ</h2>
                 <span>
                   ช่องที่มีเครื่องหมาย <strong>*</strong> จำเป็นต้องกรอก
@@ -1207,7 +1208,10 @@ export default function RequestWellnessHubAccount() {
                         key={cat.categoryId || cat.id}
                         value={cat.categoryId || cat.id}
                       >
-                        {cat.categoryName || cat.name}
+                        {getCategoryNameTh(
+                          cat.categoryId || cat.id,
+                          cat.categoryName || cat.name,
+                        )}
                       </option>
                     ))}
                   </select>

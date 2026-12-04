@@ -9,7 +9,7 @@ function RouteHeroHeader({ routeName, routeDescription }) {
         <Link to="/wellness-routes" className="route-detail-back">
           <ArrowLeft size={16} /> กลับสู่รายการเส้นทาง
         </Link>
-        <p className="route-detail-eyebrow">WELLNESS TOURISM ROUTE</p>
+        <p className="route-detail-eyebrow">เส้นทางท่องเที่ยวเชิงสุขภาพ</p>
         <h1>{routeName}</h1>
         {routeDescription && (
           <p className="route-detail-hero__description">

@@ -146,7 +146,7 @@ public class MainRouteService {
             map.put("createdBy", route.getCreatedBy());
             map.put("createdAt", route.getCreatedAt());
             map.put("updatedAt", route.getUpdatedAt());
-            map.put("pinCount", route.getPinCount());
+            map.put("pinCount", countRoutePlaces(route));
 
             resultList.add(map);
         }
@@ -154,8 +154,18 @@ public class MainRouteService {
         return resultList;
     }
 
-    // 🌟 7. แก้การนับหมุดให้รวมทั้ง wellness_hubs และ emergency_services
     private void calculatePinCount(MainRoute route) {
+        route.setPinCount(countRoutePlaces(route));
+    }
+
+    /**
+     * จำนวนจุดแวะ = สถานประกอบการ (wellness_hubs) ที่เปิดใช้งาน มีพิกัดและลิงก์ Google Maps
+     * ในอำเภอ+หมวดของเส้นทาง — ไม่รวมจุดฉุกเฉิน ให้ตรงกับรายการในหน้ารายละเอียดเส้นทาง
+     * คำนวณสดทุกครั้งที่อ่าน เพื่อไม่ให้ค่าที่เก็บไว้ (pin_count) ค้างเก่า
+     */
+    @Transactional(readOnly = true)
+    public int countRoutePlaces(MainRoute route) {
+        if (route == null) return 0;
 
         final List<String> categoryIds = new ArrayList<>();
 
@@ -168,9 +178,6 @@ public class MainRouteService {
             );
         }
 
-        // รวม EM01 และ EM02 เสมอ
-        categoryIds.addAll(REQUIRED_EMERGENCY_CATEGORY_IDS);
-
         List<String> distinctCategoryIds = categoryIds.stream()
                 .filter(Objects::nonNull)
                 .map(String::trim)
@@ -178,7 +185,7 @@ public class MainRouteService {
                 .distinct()
                 .toList();
 
-        List<Integer> districtIds = route.getDetails()
+        List<Integer> districtIds = (route.getDetails() == null ? List.<MainRouteDetail>of() : route.getDetails())
                 .stream()
                 .filter(detail -> detail.getDistrict() != null)
                 .map(detail -> detail.getDistrict().getDistrictId())
@@ -187,24 +194,14 @@ public class MainRouteService {
                 .collect(Collectors.toList());
 
         if (districtIds.isEmpty() || distinctCategoryIds.isEmpty()) {
-            route.setPinCount(0);
-            return;
+            return 0;
         }
 
-        long wellnessHubCount = wellnessHubRepository.findByDistrict_DistrictIdInAndCategory_CategoryIdIn(
+        return (int) wellnessHubRepository.findByDistrict_DistrictIdInAndCategory_CategoryIdIn(
                         districtIds, distinctCategoryIds)
                 .stream()
                 .filter(this::isValidHubForPinCount)
                 .count();
-
-        long emergencyServiceCount = emergencyServiceRepository.findByDistrict_DistrictIdInAndCategory_CategoryIdIn(
-                        districtIds, distinctCategoryIds)
-                .stream()
-                .filter(this::isValidEmergencyForPinCount)
-                .count();
-
-        route.setPinCount(
-                (int) (wellnessHubCount + emergencyServiceCount));
     }
 
     private boolean isValidGoogleMapsLink(String link) {
@@ -224,16 +221,6 @@ public class MainRouteService {
         return isValidCoordinate(hub.getWellnessHubLatitude(), hub.getWellnessHubLongitude());
     }
 
-    private boolean isValidEmergencyForPinCount(com.example.wellness.model.EmergencyService emergency) {
-        if (emergency == null) return false;
-        if (emergency.getStatus() != null && !emergency.getStatus().trim().isEmpty() && !"ACTIVE".equalsIgnoreCase(emergency.getStatus().trim())) {
-            return false;
-        }
-        if (!isValidGoogleMapsLink(emergency.getGoogleMapsLink())) {
-            return false;
-        }
-        return isValidCoordinate(emergency.getWellnessHubLatitude(), emergency.getWellnessHubLongitude());
-    }
 
     private boolean isValidCoordinate(
             Double latitude,

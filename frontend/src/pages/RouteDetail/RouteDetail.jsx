@@ -691,6 +691,16 @@ export default function RouteDetail() {
     activeFilters,
   ]);
 
+  // รายการด้านข้าง + ตัวเลข: โหมดปกติแสดงเฉพาะสถานประกอบการ
+  // (หมุด ALS/BLS ยังอยู่บนแผนที่ และดูรายการได้ในโหมดฉุกเฉิน)
+  const listedWellnessHubs = useMemo(() => {
+    if (isEmergencyMode) return displayedWellnessHubs;
+    return displayedWellnessHubs.filter((hub) => {
+      const cat = getCategoryInfo(hub)?.id;
+      return cat !== "HOSPITAL" && cat !== "RESCUE";
+    });
+  }, [isEmergencyMode, displayedWellnessHubs, getCategoryInfo]);
+
   useEffect(() => {
     const map = mapRef.current;
     const mapContainer = mapContainerRef.current;
@@ -1319,7 +1329,7 @@ export default function RouteDetail() {
         <section className="route-detail-section route-detail-section--explorer">
           <div className="route-detail-heading">
             <div>
-              <p>ROUTE MAP</p>
+              <p>แผนที่</p>
               <h2>แผนที่เส้นทาง</h2>
             </div>
           </div>
@@ -1390,7 +1400,7 @@ export default function RouteDetail() {
               >
                 <div>
                   <p>
-                    {isEmergencyMode ? "EMERGENCY & SKY DOCTOR" : "WELLNESS PLACES"}
+                    {isEmergencyMode ? "บริการฉุกเฉิน" : "จุดแวะ"}
                   </p>
                   <h2>
                     {isEmergencyMode ? "จุดบริการฉุกเฉิน & Sky Doctor" : "สถานประกอบการในเส้นทาง"}
@@ -1406,14 +1416,14 @@ export default function RouteDetail() {
                     isEmergencyMode ? "route-detail-explorer__places-count--emergency" : ""
                   }`}
                 >
-                  {displayedWellnessHubs.length} {isEmergencyMode ? "จุด" : "แห่ง"}
+                  {listedWellnessHubs.length} {isEmergencyMode ? "จุด" : "แห่ง"}
                 </span>
               </div>
 
               <div className="route-detail-explorer__places-scroll">
-                {displayedWellnessHubs.length > 0 ? (
+                {listedWellnessHubs.length > 0 ? (
                   <div className="route-detail-hub-grid">
-                    {displayedWellnessHubs.map((hub) => {
+                    {listedWellnessHubs.map((hub) => {
                       const catInfo = getCategoryInfo(hub);
                       const isSkyDoc = Boolean(hub.isSkyDoctor || catInfo.id === "SKY_DOCTOR");
                       const isEmergencyItem = isSkyDoc || catInfo.id === "HOSPITAL" || catInfo.id === "RESCUE";

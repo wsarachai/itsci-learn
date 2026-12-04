@@ -43,6 +43,7 @@ public class HomeService {
         private final WellnessHubRepository wellnessHubRepository;
         private final EmergencyServiceRepository emergencyServiceRepository;
         private final ObjectMapper objectMapper;
+        private final MainRouteService mainRouteService;
 
         public HomeService(
                         HomeRepository homeRepository,
@@ -50,13 +51,15 @@ public class HomeService {
                         CategoryRepository categoryRepository,
                         WellnessHubRepository wellnessHubRepository,
                         EmergencyServiceRepository emergencyServiceRepository,
-                        ObjectMapper objectMapper) {
+                        ObjectMapper objectMapper,
+                        MainRouteService mainRouteService) {
                 this.homeRepository = homeRepository;
                 this.mainRouteRepository = mainRouteRepository;
                 this.categoryRepository = categoryRepository;
                 this.wellnessHubRepository = wellnessHubRepository;
                 this.emergencyServiceRepository = emergencyServiceRepository;
                 this.objectMapper = objectMapper;
+                this.mainRouteService = mainRouteService;
         }
 
         /*
@@ -108,7 +111,7 @@ public class HomeService {
                 putIfNotBlank(map, "routeDescription", route.getRouteDescription());
                 putIfNotBlank(map, "routeImage", buildRouteImageUrl(route.getRouteImage()));
 
-                map.put("pinCount", route.getPinCount() == null ? 0 : route.getPinCount());
+                map.put("pinCount", mainRouteService.countRoutePlaces(route));
                 map.put("createdAt", route.getCreatedAt());
                 map.put("updatedAt", route.getUpdatedAt());
 
@@ -543,7 +546,7 @@ public class HomeService {
                 putIfNotBlank(map, "routeDescription", route.getRouteDescription());
                 putIfNotBlank(map, "routeImage", buildRouteImageUrl(route.getRouteImage()));
 
-                map.put("pinCount", route.getPinCount() == null ? 0 : route.getPinCount());
+                map.put("pinCount", mainRouteService.countRoutePlaces(route));
 
                 if (route.getDetails() != null && !route.getDetails().isEmpty()) {
                         String districtsPassed = route.getDetails()

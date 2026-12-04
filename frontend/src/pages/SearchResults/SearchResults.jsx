@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import LoadingState from "../../Components/LoadingState/LoadingState";
+import { getCategoryNameTh } from "../../utils/categoryNames";
 import "./SearchResults.css";
 
 const API_BASE_URL = "/api";
@@ -129,8 +130,9 @@ export default function SearchResults() {
       const normalizedKeyword = queryKeyword.trim();
 
       if (!normalizedKeyword) {
+        // เปิดหน้าค้นหาเปล่า ๆ (เช่นจาก footer) ไม่ใช่ข้อผิดพลาด
         setSearchData(null);
-        setError("กรุณากรอกคำค้นหา");
+        setError("");
         setLoading(false);
         return;
       }
@@ -241,9 +243,9 @@ export default function SearchResults() {
             <span>กลับหน้าแรก</span>
           </Link>
 
-          <p className="search-results-eyebrow">CHIANG MAI WELLNESS DIRECTORY</p>
+          <p className="search-results-eyebrow">ข้อมูลสุขภาพเชียงใหม่</p>
 
-          <h1>ผลการค้นหา</h1>
+          <h1>{queryKeyword.trim() ? "ผลการค้นหา" : "ค้นหา"}</h1>
 
           {queryKeyword && (
             <p className="search-results-hero__description">
@@ -327,6 +329,16 @@ export default function SearchResults() {
           </section>
         )}
 
+        {!error && !searchData && !queryKeyword.trim() && (
+          <section className="search-results-state">
+            <div className="empty-icon-box">
+              <Search />
+            </div>
+            <h2>พิมพ์คำที่ต้องการค้นหา</h2>
+            <p>ค้นหาได้ทั้งเส้นทาง สถานประกอบการ และบทความ</p>
+          </section>
+        )}
+
         {!error && searchData && (
           <>
             {/* 📊 SUMMARY CARDS */}
@@ -395,7 +407,7 @@ export default function SearchResults() {
                   <section className="search-results-section">
                     <div className="search-results-heading">
                       <div className="heading-title-group">
-                        <p className="section-eyebrow">RECOMMENDED ROUTES</p>
+                        <p className="section-eyebrow">เส้นทางแนะนำ</p>
                         <h2>เส้นทางท่องเที่ยว ({routes.length})</h2>
                       </div>
                     </div>
@@ -438,7 +450,7 @@ export default function SearchResults() {
 
                             <div className="search-result-card__body">
                               <p className="search-result-card__category route-tag">
-                                WELLNESS ROUTE
+                                เส้นทางสุขภาพ
                               </p>
 
                               <h3>{route.routeName}</h3>
@@ -476,7 +488,7 @@ export default function SearchResults() {
                   <section className="search-results-section">
                     <div className="search-results-heading">
                       <div className="heading-title-group">
-                        <p className="section-eyebrow">WELLNESS PLACES</p>
+                        <p className="section-eyebrow">จุดแวะ</p>
                         <h2>สถานประกอบการ ({wellnessHubs.length})</h2>
                       </div>
                     </div>
@@ -517,7 +529,10 @@ export default function SearchResults() {
 
                             <div className="search-result-card__body">
                               <p className="search-result-card__category hub-tag">
-                                {hub.categoryName || "สถานประกอบการ"}
+                                {getCategoryNameTh(
+                                  hub.categoryId,
+                                  hub.categoryName || "สถานประกอบการ",
+                                )}
                               </p>
 
                               <h3>{hub.wellnessHubName}</h3>

@@ -235,11 +235,11 @@ export default function LoginWellnessHub() {
 
               <div>
                 <span>CHIANG MAI</span>
-                <strong>WELLNESS PROVIDER</strong>
+                <strong>สถานประกอบการ</strong>
               </div>
             </div>
 
-            <p className="provider-login-eyebrow">PROVIDER PORTAL</p>
+            <p className="provider-login-eyebrow">สำหรับสถานประกอบการ</p>
 
             <h1>พื้นที่จัดการสำหรับผู้ประกอบการ</h1>
 
@@ -302,7 +302,6 @@ export default function LoginWellnessHub() {
           >
             <div className="provider-login-form__heading">
               <div>
-                <p>WELCOME BACK</p>
                 <h2>เข้าสู่ระบบ</h2>
               </div>
 

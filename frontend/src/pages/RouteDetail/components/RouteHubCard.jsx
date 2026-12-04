@@ -41,12 +41,12 @@ function RouteHubCard({
         ) : (
           <img
             src={getCategoryMarkerImage(hub)}
-            alt={hub.categoryName || catInfo.name}
+            alt={catInfo.name || hub.categoryName}
             className="route-detail-hub-card__category-pin"
             loading="lazy"
           />
         )}
-        <p>{hub.categoryName || catInfo.name}</p>
+        <p>{catInfo.name || hub.categoryName}</p>
       </div>
 
       <h3>{hub.wellnessHubName}</h3>
